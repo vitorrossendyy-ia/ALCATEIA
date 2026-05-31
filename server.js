@@ -178,4 +178,7 @@ app.use(express.static("public"));
 app.get("*", (req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`✅ Alcateia rodando na porta ${PORT}`));
+if (require.main === module) {
+  app.listen(PORT, () => console.log(`✅ Alcateia rodando na porta ${PORT}`));
+}
+module.exports = app;
